@@ -9,42 +9,42 @@ import { carregarCanais, escolherCanais, normalizar } from '../src/canais.js';
 const CANAL_PADRAO = 'canal-padrao';
 
 const MAPA = {
-    'Tuná Parque': {
-        channelId: 'canal-tuna',
-        keywords: ['Tuná'],
+    'Café Aurora': {
+        channelId: 'canal-cafe',
+        keywords: ['Café'],
     },
-    'Rota Combo': {
-        channelId: 'canal-rota',
-        keywords: ['Rota', 'Rota Combo'],
+    'Loja Combo': {
+        channelId: 'canal-loja',
+        keywords: ['Loja', 'Loja Combo'],
     },
-    'Eco Adventure': {
-        channelId: 'canal-eco',
-        keywords: ['Eco'],
+    'Escola Norte': {
+        channelId: 'canal-escola',
+        keywords: ['Escola'],
     },
 };
 
 test('normalizar tira maiúsculas e acentos', function () {
-    const texto = normalizar('Reunião TUNÁ');
+    const texto = normalizar('Reunião CAFÉ');
 
-    assert.equal(texto, 'reuniao tuna');
+    assert.equal(texto, 'reuniao cafe');
 });
 
 test('escolherCanais encontra o cliente ignorando acento e maiúscula', function () {
-    const canais = escolherCanais('Semanal TUNA parque', MAPA, CANAL_PADRAO);
+    const canais = escolherCanais('Semanal CAFE aurora', MAPA, CANAL_PADRAO);
 
-    assert.deepEqual(canais, ['canal-tuna']);
+    assert.deepEqual(canais, ['canal-cafe']);
 });
 
 test('escolherCanais envia reunião conjunta para todos os clientes citados', function () {
-    const canais = escolherCanais('Alinhamento Eco + Rota', MAPA, CANAL_PADRAO);
+    const canais = escolherCanais('Alinhamento Escola + Loja', MAPA, CANAL_PADRAO);
 
-    assert.deepEqual(canais, ['canal-rota', 'canal-eco']);
+    assert.deepEqual(canais, ['canal-loja', 'canal-escola']);
 });
 
 test('escolherCanais não repete o canal quando várias palavras-chave combinam', function () {
-    const canais = escolherCanais('Rota Combo semanal', MAPA, CANAL_PADRAO);
+    const canais = escolherCanais('Loja Combo semanal', MAPA, CANAL_PADRAO);
 
-    assert.deepEqual(canais, ['canal-rota']);
+    assert.deepEqual(canais, ['canal-loja']);
 });
 
 test('escolherCanais usa o canal padrão quando nenhum cliente combina', function () {

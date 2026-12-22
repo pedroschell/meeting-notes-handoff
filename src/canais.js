@@ -21,7 +21,7 @@ export function carregarCanais(arquivoDeCanais) {
     return mapa;
 }
 
-/** Deixa o texto em minúsculas e sem acentos, para "Tuná" e "tuna" serem considerados iguais. */
+/** Deixa o texto em minúsculas e sem acentos, para "Café" e "cafe" serem considerados iguais. */
 export function normalizar(texto) {
     if (!texto) {
         return '';
